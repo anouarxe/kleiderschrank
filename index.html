@@ -57,9 +57,9 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 16px}
 .tab sup{font-size:11px;margin-left:3px;opacity:.55;font-weight:500}
 .tab.on{background:var(--acc);color:var(--acc-ink)}
 /* Segment-Steuerung wie in iOS */
-#seg{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--fill);border-radius:11px;padding:2px}
-#seg .tab{background:none;box-shadow:none;border-radius:9px;padding:7px 0;text-align:center;font-size:14px;font-weight:600;color:var(--ink)}
-#seg .tab.on{background:var(--seg);color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+#seg,#oseg{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--fill);border-radius:11px;padding:2px}
+#seg .tab,#oseg .tab{background:none;box-shadow:none;border-radius:9px;padding:7px 0;text-align:center;font-size:14px;font-weight:600;color:var(--ink)}
+#seg .tab.on,#oseg .tab.on{background:var(--seg);color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
 /* Schrank */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-bottom:12px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -132,6 +132,30 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 16px}
 .oc .sub{margin:0 4px;font-size:13px;color:var(--mute)}
 .oc .hb{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center}
 .heart{width:16px;height:16px}
+/* Inspiration */
+.masonry{columns:2;column-gap:10px}
+@media(min-width:560px){.masonry{columns:3}}
+.ins{break-inside:avoid;margin:0 0 10px;display:block;width:100%;border-radius:20px;overflow:hidden;position:relative;background:var(--card);box-shadow:var(--shadow);transition:transform .2s}
+.ins:active{transform:scale(.97)}
+.ins img{display:block;width:100%;height:auto}
+.ins .dots{position:absolute;left:8px;bottom:8px;display:flex;gap:3px;padding:4px 5px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ins .dots i,.cdot{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2);display:block}
+.ins .hb{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center}
+.ins .lk{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:12px;font-weight:600}
+.prev.insp{aspect-ratio:auto;max-height:none;padding:0;overflow:hidden;background-image:none}
+.prev.insp img{width:100%;max-height:56vh;object-fit:cover}
+.cchip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--card);font-size:15px;font-weight:500}
+.cchip small{color:var(--mute);font-size:12px}
+.oc .ib{position:absolute;left:10px;bottom:10px;width:34px;height:44px;border-radius:9px;overflow:hidden;box-shadow:0 0 0 2px var(--card),0 4px 10px rgba(0,0,0,.15)}
+.oc .ib img{width:100%;height:100%;object-fit:cover;padding:0}
+.refbar{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:8px 10px 8px 8px;margin:0 0 12px;box-shadow:var(--shadow)}
+.refbar .rimg{width:58px;height:76px;border-radius:12px;overflow:hidden;flex:none}
+.refbar .rimg img{width:100%;height:100%;object-fit:cover}
+.refbar div{flex:1;line-height:1.25}
+.refbar b{display:block;font-size:15px}
+.refbar small{color:var(--mute);font-size:13px;display:flex;gap:4px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.sl.match::after{content:"";position:absolute;bottom:2px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.sl{position:relative}
 /* Kalender */
 .calhead{display:flex;align-items:center;gap:8px;margin:0 2px 12px}
 .calhead h2{flex:1;font-size:22px}
@@ -224,6 +248,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 16px}
   </section>
 
   <section class="view" id="v-kombi">
+    <div class="refbar hide" id="refbar"></div>
     <div class="tabsline"><div class="scrollx" id="seg"><button class="tab" data-act="mode" data-v="wisch">Wischen</button><button class="tab" data-act="mode" data-v="frei">Frei legen</button></div></div>
     <div id="wisch">
       <div id="rows"></div>
@@ -254,12 +279,24 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 16px}
   </section>
 
   <section class="view" id="v-outfits">
+    <div class="tabsline"><div class="scrollx" id="oseg"><button class="tab" data-act="omode" data-v="outfits">Meine Outfits</button><button class="tab" data-act="omode" data-v="inspo">Inspiration</button></div></div>
+    <div id="oIns" class="hide">
+      <div class="tabsline" id="iLine"><div class="scrollx" id="inspoChips"></div></div>
+      <div class="masonry" id="inspoGrid"></div>
+      <div class="empty hide" id="inspoEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.5l1.7 5L19 10.2l-5.3 1.7L12 17l-1.7-5.1L5 10.2l5.3-1.7z"/><path d="M18.5 15.5v4M16.5 17.5h4"/></svg>
+        <h2>Sammle Inspiration</h2><p>Lade Looks hoch, die dir gefallen, zum Beispiel Screenshots von Pinterest oder Instagram. Danach stylst du sie mit deinen eigenen Teilen nach.</p>
+        <div class="stack"><button class="pill" data-act="addInspo">Bilder hinzufügen</button></div>
+      </div>
+    </div>
+    <div id="oOut">
     <div class="tabsline" id="oLine"><div class="scrollx" id="outfitChips"></div></div>
     <div class="og" id="outfitGrid"></div>
     <div class="empty hide" id="outfitEmpty">
       <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M48 76S20 58.5 20 37a15 15 0 0 1 28-7.5A15 15 0 0 1 76 37c0 21.5-28 39-28 39z"/></svg>
       <h2>Noch keine Outfits</h2><p>Stelle beim Kombinieren ein Outfit zusammen und speichere es. Hier findest du es wieder.</p>
       <div class="stack"><a class="pill" href="#kombinieren" style="text-decoration:none">Zum Kombinieren</a></div>
+    </div>
     </div>
   </section>
 
@@ -280,6 +317,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 16px}
 <div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="fileIn" accept="image/*" multiple hidden>
+<input type="file" id="inspoIn" accept="image/*" multiple hidden>
 <input type="file" id="backupIn" accept="application/json,.json" hidden>
 
 <script>
@@ -324,14 +362,14 @@ const PLACE={'Oberteile':[.5,.3,.52],'Hosen & Röcke':[.5,.68,.46],'Kleider':[.5
 function ls0(k,d){try{const v=localStorage.getItem('ks_'+k);return v?JSON.parse(v):d}catch(e){return d}}
 const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
-const S={mode:ls0('mode','wisch'),locks:ls0('locks',[]),rows:ls0('rows',['Jacken','Oberteile','Hosen & Röcke','Schuhe']),sw:{},items:[],outfits:[],plan:{},f:{cat:'Alle',color:null,season:[],occ:[]},pick:'Alle',ofilt:'Alle'};
+const S={inspo:[],omode:ls0('omode','outfits'),ref:null,ifilt:'Alle',mode:ls0('mode','wisch'),locks:ls0('locks',[]),rows:ls0('rows',['Jacken','Oberteile','Hosen & Röcke','Schuhe']),sw:{},items:[],outfits:[],plan:{},f:{cat:'Alle',color:null,season:[],occ:[]},pick:'Alle',ofilt:'Alle'};
 const B={layout:[],sel:null,editing:null};
 const now=new Date();const C={y:now.getFullYear(),m:now.getMonth(),sel:iso(now)};
 const ls={get(k,d){try{const v=localStorage.getItem('ks_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ks_'+k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- Speicher (IndexedDB, Fallback im Arbeitsspeicher) ---------- */
-const mem={items:new Map(),outfits:new Map(),plan:new Map()};let db=null;
-function openDB(){return new Promise(res=>{try{const r=indexedDB.open('kleiderschrank',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('items',{keyPath:'id'});d.createObjectStore('outfits',{keyPath:'id'});d.createObjectStore('plan',{keyPath:'date'})};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+const mem={items:new Map(),outfits:new Map(),plan:new Map(),inspo:new Map()};let db=null;
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('kleiderschrank',2);r.onupgradeneeded=()=>{const d=r.result;const mk=(n,k)=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:k})};mk('items','id');mk('outfits','id');mk('plan','date');mk('inspo','id')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
 function tx(st,mode,fn){return new Promise((res,rej)=>{const t=db.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
 const dball=st=>db?tx(st,'readonly',s=>s.getAll()):Promise.resolve([...mem[st].values()]);
 const dbput=(st,v)=>db?tx(st,'readwrite',s=>s.put(v)):Promise.resolve(mem[st].set(v.id||v.date,v));
@@ -428,7 +466,7 @@ const chipRow=(group,list,sel,multi)=>`<div class="chips wrap" data-group="${gro
 const colorRow=(sel)=>`<div class="chips wrap" data-group="color">${COLORS.map(([n,c])=>`<button class="sw ${sel===n?'on':''}" data-act="chip" data-v="${n}" aria-label="${n}" title="${n}" style="background:${c}"></button>`).join('')}</div>`;
 const readGroup=(root,g)=>[...root.querySelectorAll(`[data-group="${g}"] .on`)].map(b=>b.dataset.v);
 const heart=on=>`<svg class="heart" viewBox="0 0 24 24" fill="${on?'var(--heart)':'none'}" stroke="${on?'var(--heart)':'currentColor'}" stroke-width="1.8"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg>`;
-const ocHtml=(o,act)=>{const sub=(o.occ||[]).join(', ')||fmtShort(iso(new Date(o.created)));return `<button class="oc" data-act="${act}" data-id="${o.id}"><div class="th"><img src="${url(o,'thumb')}" alt="" loading="lazy">${o.fav?`<span class="hb">${heart(1)}</span>`:''}</div><div class="nm">${esc(o.name)}</div><div class="sub">${esc(sub)}</div></button>`};
+const ocHtml=(o,act)=>{const sub=(o.occ||[]).join(', ')||fmtShort(iso(new Date(o.created)));return `<button class="oc" data-act="${act}" data-id="${o.id}"><div class="th"><img src="${url(o,'thumb')}" alt="" loading="lazy">${o.fav?`<span class="hb">${heart(1)}</span>`:''}${insp(o.inspoId)?`<span class="ib"><img src="${url(insp(o.inspoId))}" alt=""></span>`:''}</div><div class="nm">${esc(o.name)}</div><div class="sub">${esc(sub)}</div></button>`};
 const colorOf=n=>(COLORS.find(c=>c[0]===n)||[])[1]||'transparent';
 
 /* ---------- Schrank ---------- */
@@ -515,14 +553,15 @@ function saveOutfitSheet(){if(!B.layout.length){toast('Lege zuerst Teile auf die
   <div id="oTags"><div class="lab">Anlass</div>${chipRow('occ',OCC,ex?.occ||[],1)}</div>
   <div class="act">${ex?'<button class="pill line" data-act="saveOutfitNew">Als neues</button>':''}<button class="pill" data-act="doSaveOutfit">Speichern</button></div>`)}
 async function doSaveOutfit(asNew){const ex=!asNew&&B.editing&&S.outfits.find(o=>o.id===B.editing);const thumb=await renderThumb(B.layout);
-  const o={id:ex?ex.id:uid(),name:$('#oName').value.trim()||'Outfit',occ:readGroup($('#sheet'),'occ'),fav:ex?ex.fav:false,layout:B.layout.map(l=>({...l})),thumb,created:ex?ex.created:Date.now()};
+  const o={id:ex?ex.id:uid(),name:$('#oName').value.trim()||'Outfit',occ:readGroup($('#sheet'),'occ'),fav:ex?ex.fav:false,layout:B.layout.map(l=>({...l})),thumb,created:ex?ex.created:Date.now(),inspoId:(ex&&ex.inspoId)||S.ref||null};
   try{await dbput('outfits',o)}catch(e){toast('Speichern fehlgeschlagen');return}dropUrl(o,'thumb');const ix=S.outfits.findIndex(q=>q.id===o.id);if(ix>=0)S.outfits[ix]=o;else S.outfits.push(o);
-  B.editing=o.id;closeSheet();renderAll();toast('Outfit gespeichert')}
+  B.editing=o.id;closeSheet();renderAll();toast(o.inspoId?'Gespeichert und mit dem Vorbild verknüpft':'Outfit gespeichert')}
 
 /* ---------- Wischen (Umkleide) ---------- */
 const STEP=.56,RW={'Jacken':1.05,'Oberteile':1,'Hosen & Röcke':1.2,'Kleider':1.6,'Schuhe':.6,'Taschen':.75,'Accessoires':.55};
 const LAYER=['Jacken','Kleider','Hosen & Röcke','Oberteile','Schuhe','Taschen','Accessoires'];
-const wItems=c=>S.items.filter(i=>i.cat===c).sort((a,b)=>a.created-b.created);
+const refCols=()=>{const r=insp(S.ref);return r?(r.colors||[]).map(x=>x[0]):[]};
+const wItems=c=>{const a=S.items.filter(i=>i.cat===c).sort((a,b)=>a.created-b.created);const cs=refCols();return cs.length?a.sort((x,y)=>cs.includes(y.color)-cs.includes(x.color)):a};
 function wRows(){const r=S.rows.filter(c=>S.items.some(i=>i.cat===c));return r.length?r:CATS.filter(c=>S.items.some(i=>i.cat===c)&&c!=='Kleider').slice(0,4)}
 function setMode(m){S.mode=m;ls.set('mode',m);$('#wisch').classList.toggle('hide',m!=='wisch');$('#frei').classList.toggle('hide',m!=='frei');
   document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===m));if(m==='wisch')renderWisch();else renderBoard()}
@@ -530,7 +569,7 @@ function renderWisch(){const el=$('#rows');const rows=wRows();
   if(!rows.length){el.innerHTML='<div class="empty"><h2>Noch nichts zum Wischen</h2><p>Lege im Schrank ein paar Teile an, dann erscheinen sie hier in Reihen.</p></div>';$('#wDock').classList.add('hide');return}
   $('#wDock').classList.remove('hide');const sum=rows.reduce((a,c)=>a+(RW[c]||1),0);
   el.innerHTML=rows.map(c=>{const its=wItems(c);const lk=S.locks.includes(c);const h='90px';
-    return `<div class="wrow"><div class="wl"><span><b>${esc(c)}</b><span class="cnt"></span></span><button class="lock ${lk?'on':''}" data-act="lock" data-v="${esc(c)}" aria-label="${esc(c)} ${lk?'freigeben':'festhalten'}">${IC[lk?'lock':'unlock']}</button></div><div class="car ${lk?'locked':''}" style="height:${h}" data-w="${((RW[c]||1)/sum).toFixed(3)}" tabindex="0" data-cat="${esc(c)}" aria-label="${esc(c)} durchwischen"><div class="sp"></div>${its.map((i,k)=>`<div class="sl" data-act="slide" data-k="${k}" data-id="${i.id}"><img src="${url(i)}" alt="${esc(i.name||c)}" draggable="false"></div>`).join('')}<div class="sp"></div></div></div>`}).join('');
+    return `<div class="wrow"><div class="wl"><span><b>${esc(c)}</b><span class="cnt"></span></span><button class="lock ${lk?'on':''}" data-act="lock" data-v="${esc(c)}" aria-label="${esc(c)} ${lk?'freigeben':'festhalten'}">${IC[lk?'lock':'unlock']}</button></div><div class="car ${lk?'locked':''}" style="height:${h}" data-w="${((RW[c]||1)/sum).toFixed(3)}" tabindex="0" data-cat="${esc(c)}" aria-label="${esc(c)} durchwischen"><div class="sp"></div>${its.map((i,k)=>`<div class="sl ${refCols().includes(i.color)?'match':''}" data-act="slide" data-k="${k}" data-id="${i.id}"><img src="${url(i)}" alt="${esc(i.name||c)}" draggable="false"></div>`).join('')}<div class="sp"></div></div></div>`}).join('');
   sizeRows();requestAnimationFrame(()=>el.querySelectorAll('.car').forEach(car=>{const k=Math.max(0,wItems(car.dataset.cat).findIndex(i=>i.id===S.sw[car.dataset.cat]));car.scrollLeft=k*car.clientWidth*STEP;markCar(car)}))}
 function sizeRows(){const el=$('#rows'),cars=el.querySelectorAll('.car');if(!cars.length||!el.offsetParent)return;
   const top=el.getBoundingClientRect().top+scrollY,bottom=$('.tabs').getBoundingClientRect().top,dock=$('#wDock').offsetHeight||70;
@@ -560,9 +599,54 @@ function outfitSheet(id){const o=S.outfits.find(q=>q.id===id);const dates=Object
   <div class="lab">Im Kalender planen</div><div class="row"><input class="inp" type="date" id="planDate" value="${C.sel}" style="flex:2 1 150px"><button class="pill" data-act="planOutfit" data-id="${id}" style="flex:1 1 90px">Planen</button></div>
   <div class="list" style="margin:22px 0 28px">
     <button class="li" data-act="favOutfit" data-id="${id}">${heart(o.fav)}<span>${o.fav?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen'}</span></button>
+    ${insp(o.inspoId)?`<button class="li" data-act="openInspo" data-id="${o.inspoId}">${IC.sparkle}<span>Vorbild ansehen</span></button>`:''}
     <button class="li" data-act="editOutfit" data-id="${id}">${IC.edit}<span>Bearbeiten</span></button>
     <button class="li danger" data-act="delOutfit" data-id="${id}">${IC.trash}<span>Outfit löschen</span></button>
   </div>`)}
+/* ---------- Inspiration ---------- */
+const insp=id=>id?S.inspo.find(n=>n.id===id):null;
+const CRGB={'Schwarz':[28,28,30],'Weiß':[244,244,242],'Grau':[150,150,150],'Beige':[214,192,160],'Braun':[120,80,50],'Rot':[190,40,45],'Rosa':[240,165,190],'Orange':[235,125,50],'Gelb':[240,200,70],'Grün':[80,135,75],'Blau':[45,90,170],'Hellblau':[155,195,230],'Lila':[125,90,190]};
+async function palette(blob){const im=await blobImg(blob);const W=48,H=Math.max(1,Math.round(48*im.naturalHeight/im.naturalWidth));const c=canvas(W,H);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,cnt={};let tot=0;
+  const bpx=[];for(let i=0;i<W;i++)bpx.push(i,(H-1)*W+i);for(let y=0;y<H;y++)bpx.push(y*W,y*W+W-1);
+  const med=c=>{const a=bpx.map(q=>d[q*4+c]).sort((u,v)=>u-v);return a[a.length>>1]};const bg=[med(0),med(1),med(2)];
+  const isBg=k=>((d[k]-bg[0])**2*.3+(d[k+1]-bg[1])**2*.59+(d[k+2]-bg[2])**2*.11)<380;
+  let fg=0;for(let k=0;k<d.length;k+=4)if(!isBg(k))fg++;const skip=fg>W*H*.12;
+  for(let y=0;y<H;y++)for(let i=0;i<W;i++){const k=(y*W+i)*4,dx=(i/W-.5)*2,dy=(y/H-.5)*2,wg=Math.max(.15,1-(dx*dx*.8+dy*dy*.45));if(skip&&isBg(k))continue;let best='',bd=1e9;
+    for(const n in CRGB){const q=CRGB[n],dd=(d[k]-q[0])**2*.3+(d[k+1]-q[1])**2*.59+(d[k+2]-q[2])**2*.11;if(dd<bd){bd=dd;best=n}}cnt[best]=(cnt[best]||0)+wg;tot+=wg}
+  return Object.entries(cnt).map(([n,v])=>[n,Math.round(v/tot*100)]).filter(e=>e[1]>=7).sort((a,b)=>b[1]-a[1]).slice(0,4)}
+async function prepInspo(file){const im=await blobImg(file);const k=Math.min(1,1400/Math.max(im.naturalWidth||1,im.naturalHeight||1));
+  const c=canvas(Math.max(1,Math.round(im.naturalWidth*k)),Math.max(1,Math.round(im.naturalHeight*k)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return toBlob(c,'image/jpeg',.85)}
+async function addInspo(files){const fs=[...files];if(!fs.length)return;toast(fs.length>1?`${fs.length} Bilder werden hinzugefügt`:'Bild wird hinzugefügt');let n=0;
+  for(const f of fs){try{const img=await prepInspo(f);const rec={id:uid(),img,colors:await palette(img),occ:[],seasons:[],fav:false,created:Date.now()+n};await dbput('inspo',rec);S.inspo.push(rec);n++}catch(e){}}
+  if(S.omode!=='inspo')setOMode('inspo');renderInspo();toast(n===1?'Inspiration hinzugefügt':`${n} Inspirationen hinzugefügt`)}
+function setOMode(m,quiet){S.omode=m;ls.set('omode',m);$('#oIns').classList.toggle('hide',m!=='inspo');$('#oOut').classList.toggle('hide',m==='inspo');
+  document.querySelectorAll('#oseg .tab').forEach(b=>b.classList.toggle('on',b.dataset.v===m));
+  if(location.hash==='#outfits'){const ab=$('#addBtn');ab.dataset.act='addInspo';ab.classList.toggle('hide',m!=='inspo')}if(m==='inspo')renderInspo()}
+function renderInspo(){const tags=['Alle','Favoriten',...OCC.filter(t=>S.inspo.some(n=>(n.occ||[]).includes(t))),...SEASONS.filter(t=>S.inspo.some(n=>(n.seasons||[]).includes(t)))];if(!tags.includes(S.ifilt))S.ifilt='Alle';
+  $('#inspoChips').innerHTML=tags.map(t=>`<button class="tab ${S.ifilt===t?'on':''}" data-act="ifilt" data-v="${esc(t)}">${esc(t)}</button>`).join('');$('#iLine').classList.toggle('hide',!S.inspo.length);
+  const list=S.inspo.filter(n=>S.ifilt==='Alle'||(S.ifilt==='Favoriten'?n.fav:(n.occ||[]).includes(S.ifilt)||(n.seasons||[]).includes(S.ifilt))).sort((a,b)=>(b.fav-a.fav)||(b.created-a.created));
+  $('#inspoGrid').innerHTML=list.map(n=>{const k=S.outfits.filter(o=>o.inspoId===n.id).length;return `<button class="ins" data-act="openInspo" data-id="${n.id}"><img src="${url(n)}" alt="" loading="lazy">${k?`<span class="lk">${k} nachgestylt</span>`:''}${n.fav?`<span class="hb">${heart(1)}</span>`:''}<span class="dots">${(n.colors||[]).slice(0,4).map(c=>`<i style="background:${colorOf(c[0])}"></i>`).join('')}</span></button>`}).join('')||(S.inspo.length?'<p class="note">Keine Inspiration für diese Auswahl.</p>':'');
+  $('#inspoEmpty').classList.toggle('hide',S.inspo.length>0)}
+function inspoSheet(id){const n=insp(id);if(!n)return;const cs=(n.colors||[]).map(c=>c[0]);const m=S.items.filter(i=>cs.includes(i.color)).sort((a,b)=>cs.indexOf(a.color)-cs.indexOf(b.color));
+  const noCol=S.items.filter(i=>!i.color).length;const done=S.outfits.filter(o=>o.inspoId===id);
+  openSheet(`<div class="sh-h"><h2>Inspiration</h2></div>
+  <div class="prev insp"><img src="${url(n)}" alt=""></div>
+  <div class="lab">Farben im Look</div><div class="chips">${(n.colors||[]).map(c=>`<span class="cchip"><i class="cdot" style="background:${colorOf(c[0])}"></i>${esc(c[0])}<small>${c[1]} %</small></span>`).join('')||'<p class="note">Keine eindeutigen Farben erkannt.</p>'}</div>
+  <div class="lab">Passt farblich aus deinem Schrank · ${m.length}</div>
+  ${m.length?`<div class="strip">${m.map(i=>`<div class="it"><img src="${url(i)}" alt="${esc(i.name||i.cat)}"></div>`).join('')}</div>`:'<p class="note" style="margin:0 4px">Noch keine Teile in diesen Farben.</p>'}
+  ${noCol?`<p class="note" style="margin:6px 4px 0">${noCol} ${noCol===1?'Teil hat':'Teile haben'} noch keine Farbe. Mit Farbe findet die App mehr Treffer.</p>`:''}
+  ${done.length?`<div class="lab">Schon nachgestylt</div><div class="og">${done.map(o=>ocHtml(o,'openOutfit')).join('')}</div>`:''}
+  <div id="inspoTags" data-id="${id}"><div class="lab">Anlass</div>${chipRow('occ',OCC,n.occ||[],1)}<div class="lab">Saison</div>${chipRow('season',SEASONS,n.seasons||[],1)}</div>
+  <div class="list" style="margin-top:22px">
+    <button class="li" data-act="favInspo" data-id="${id}">${heart(n.fav)}<span>${n.fav?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen'}</span></button>
+    <button class="li danger" data-act="delInspo" data-id="${id}">${IC.trash}<span>Inspiration löschen</span></button>
+  </div>
+  <div class="act"><button class="pill" data-act="restyle" data-id="${id}">${IC.shirt.replace('<svg','<svg width="20" height="20"')}Nachstylen</button></div>`)}
+async function saveInspoTags(){const box=$('#inspoTags');if(!box)return;const n=insp(box.dataset.id);if(!n)return;n.occ=readGroup(box,'occ');n.seasons=readGroup(box,'season');await dbput('inspo',n);renderInspo()}
+function renderRef(){const el=$('#refbar');const n=insp(S.ref);if(!n){el.classList.add('hide');el.innerHTML='';return}el.classList.remove('hide');
+  el.innerHTML=`<button class="rimg" data-act="refBig" aria-label="Vorbild groß ansehen"><img src="${url(n)}" alt=""></button><div><b>Nachstylen</b><small>Passende Farben zuerst ${(n.colors||[]).map(c=>`<i class="cdot" style="background:${colorOf(c[0])}"></i>`).join('')}</small></div><button class="x" style="position:static" data-act="refClose" aria-label="Nachstylen beenden">${IC.x}</button>`}
+
 /* ---------- Kalender & Wetter ---------- */
 const fmtShort=k=>{const[y,m,d]=k.split('-').map(Number);return `${d}. ${MONTHS[m-1].slice(0,3)}`};
 const fmtLong=k=>{const[y,m,d]=k.split('-').map(Number);const dt=new Date(y,m-1,d);return `${['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][dt.getDay()]}, ${d}. ${MONTHS[m-1]}`};
@@ -602,9 +686,9 @@ async function settingsSheet(){const loc=ls.get('loc',{name:'Hannover'});let st=
     <button class="li" data-act="export">${IC.download}<span>Backup erstellen<br><small>Alles liegt nur auf diesem iPhone${st}</small></span></button>
     <button class="li" data-act="import">${IC.upload}<span>Backup laden</span></button>
     ${S.items.some(i=>i.sample)?`<button class="li danger" data-act="delSamples">${IC.trash}<span>Beispielteile entfernen</span></button>`:''}</div>
-  <p class="note" style="margin:18px 0 28px;text-align:center">${S.items.length} Teile · ${S.outfits.length} Outfits · ${pd===1?'1 geplanter Tag':pd+' geplante Tage'}</p>`)}
+  <p class="note" style="margin:18px 0 28px;text-align:center">${S.items.length} Teile · ${S.outfits.length} Outfits · ${S.inspo.length} Inspirationen · ${pd===1?'1 geplanter Tag':pd+' geplante Tage'}</p>`)}
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
-async function exportBackup(){toast('Backup wird erstellt');const data={app:'kleiderschrank',v:1,items:[],outfits:[],plan:S.plan};
+async function exportBackup(){toast('Backup wird erstellt');const data={app:'kleiderschrank',v:2,items:[],outfits:[],inspo:[],plan:S.plan};for(const n of S.inspo)data.inspo.push({...n,img:await b64(n.img)});
   for(const i of S.items)data.items.push({...i,img:await b64(i.img)});for(const o of S.outfits)data.outfits.push({...o,thumb:await b64(o.thumb)});
   const file=new File([JSON.stringify(data)],`kleiderschrank-backup-${iso(new Date())}.json`,{type:'application/json'});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Kleiderschrank Backup'});return}}catch(e){if(e.name==='AbortError')return}
@@ -612,6 +696,7 @@ async function exportBackup(){toast('Backup wird erstellt');const data={app:'kle
 async function importBackup(f){try{const d=JSON.parse(await f.text());if(d.app!=='kleiderschrank')throw 0;const blob=async u=>(await fetch(u)).blob();
   for(const i of d.items){const it={...i,img:await blob(i.img)};await dbput('items',it);const x=S.items.findIndex(q=>q.id===it.id);if(x>=0)S.items[x]=it;else S.items.push(it)}
   for(const o of d.outfits){const it={...o,thumb:await blob(o.thumb)};await dbput('outfits',it);const x=S.outfits.findIndex(q=>q.id===it.id);if(x>=0)S.outfits[x]=it;else S.outfits.push(it)}
+  for(const n of d.inspo||[]){const it={...n,img:await blob(n.img)};await dbput('inspo',it);const x=S.inspo.findIndex(q=>q.id===it.id);if(x>=0)S.inspo[x]=it;else S.inspo.push(it)}
   for(const[k,v]of Object.entries(d.plan||{})){await setPlan(k,v)}urls.forEach(u=>URL.revokeObjectURL(u));urls.clear();closeSheet();renderAll();toast(`${d.items.length} Teile wiederhergestellt`)}
   catch(e){toast('Diese Datei ist kein gültiges Backup')}}
 
@@ -619,21 +704,31 @@ async function importBackup(f){try{const d=JSON.parse(await f.text());if(d.app!=
 const TABS={schrank:'Annis Kleiderschrank',kombinieren:'Kombinieren',outfits:'Outfits',kalender:'Kalender'};
 function route(){let t=location.hash.slice(1);if(!TABS[t])t='schrank';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
   $({schrank:'#v-schrank',kombinieren:'#v-kombi',outfits:'#v-outfits',kalender:'#v-kalender'}[t]).classList.add('on');
-  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));$('#title').textContent=TABS[t];$('#ltitle').textContent=TABS[t];$('#addBtn').classList.toggle('hide',t!=='schrank');
-  if(t==='kalender')loadWeather();if(t==='kombinieren')setMode(S.mode);window.scrollTo(0,0)}
-function renderAll(){renderSchrank();renderPicker();renderBoard();if(S.mode==='wisch')renderWisch();renderOutfits();renderCal()}
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));$('#title').textContent=TABS[t];$('#ltitle').textContent=TABS[t];const ab=$('#addBtn');ab.dataset.act=t==='outfits'?'addInspo':'add';ab.setAttribute('aria-label',t==='outfits'?'Inspiration hinzufügen':'Teil hinzufügen');ab.classList.toggle('hide',!(t==='schrank'||(t==='outfits'&&S.omode==='inspo')));
+  if(t==='kalender')loadWeather();if(t==='kombinieren'){renderRef();setMode(S.mode)}if(t==='outfits')setOMode(S.omode,true);window.scrollTo(0,0)}
+function renderAll(){renderSchrank();renderPicker();renderBoard();renderRef();if(S.mode==='wisch')renderWisch();renderOutfits();renderInspo();renderCal()}
 window.addEventListener('hashchange',route);
 window.addEventListener('scroll',()=>$('#top').classList.toggle('scrolled',scrollY>38),{passive:true});
 $('#fileIn').addEventListener('change',e=>{startAdd(e.target.files);e.target.value=''});
+$('#inspoIn').addEventListener('change',e=>{addInspo(e.target.files);e.target.value=''});
 $('#backupIn').addEventListener('change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''});
 document.addEventListener('click',async e=>{if(e.target.id==='edCv'){edTap(e);return}const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id,v=t.dataset.v;
   switch(a){
   case 'add':$('#fileIn').click();break;
+  case 'addInspo':$('#inspoIn').click();break;
+  case 'omode':setOMode(v);break;
+  case 'ifilt':S.ifilt=v;renderInspo();break;
+  case 'openInspo':inspoSheet(id);break;
+  case 'favInspo':{const n=insp(id);n.fav=!n.fav;await dbput('inspo',n);renderInspo();inspoSheet(id);break}
+  case 'delInspo':if(t.dataset.sure){await dbdel('inspo',id);const n=insp(id);if(n)dropUrl(n);S.inspo=S.inspo.filter(q=>q.id!==id);if(S.ref===id)S.ref=null;closeSheet();renderAll();toast('Inspiration gelöscht')}else{t.dataset.sure=1;t.querySelector('span').textContent='Wirklich löschen?'}break;
+  case 'restyle':S.ref=id;closeSheet();location.hash='kombinieren';if(S.mode!=='wisch')setMode('wisch');else{renderRef();renderWisch()}toast('Teile in passenden Farben stehen vorne');break;
+  case 'refClose':S.ref=null;renderRef();if(S.mode==='wisch')renderWisch();break;
+  case 'refBig':{const n=insp(S.ref);if(n)openSheet(`<div class="sh-h"><h2>Vorbild</h2></div><div class="prev insp" style="margin-bottom:28px"><img src="${url(n)}" alt=""></div>`);break}
   case 'close':closeSheet();break;
   case 'fClear':S.f={cat:S.f.cat,color:null,season:[],occ:[]};renderSchrank();break;
   case 'lock':{const i=S.locks.indexOf(v);if(i>=0)S.locks.splice(i,1);else S.locks.push(v);ls.set('locks',S.locks);renderWisch();toast(i>=0?`${v} wieder frei`:`${v} festgehalten, Zufall lässt sie stehen`);break}
   case 'samples':await loadSamples();break;
-  case 'chip':{const g=t.closest('[data-group]');if(g.hasAttribute('data-multi'))t.classList.toggle('on');else{const was=t.classList.contains('on');g.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));if(!was||g.dataset.group==='cat')t.classList.add('on')}break}
+  case 'chip':{setTimeout(()=>{if($('#inspoTags')?.contains(t))saveInspoTags()},0);const g=t.closest('[data-group]');if(g.hasAttribute('data-multi'))t.classList.toggle('on');else{const was=t.classList.contains('on');g.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));if(!was||g.dataset.group==='cat')t.classList.add('on')}break}
   case 'fcat':S.f.cat=v;renderSchrank();break;
   case 'filter':filterSheet();break;
   case 'fReset':S.f={cat:S.f.cat,color:null,season:[],occ:[]};closeSheet();renderSchrank();break;
@@ -686,7 +781,7 @@ document.addEventListener('click',async e=>{if(e.target.id==='edCv'){edTap(e);re
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#scrim').classList.contains('on'))closeSheet()});
 
 /* ---------- Start ---------- */
-(async()=>{db=await openDB();try{S.items=await dball('items');S.outfits=await dball('outfits');(await dball('plan')).forEach(p=>S.plan[p.date]=p.outfitId)}catch(e){db=null}
+(async()=>{db=await openDB();try{S.items=await dball('items');S.outfits=await dball('outfits');S.inspo=await dball('inspo');(await dball('plan')).forEach(p=>S.plan[p.date]=p.outfitId)}catch(e){db=null}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   try{if('serviceWorker'in navigator&&location.protocol==='https:'&&!/claude|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
   renderAll();route()})();
