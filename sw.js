@@ -1,6 +1,6 @@
 // Offline-Modus: App-Dateien zwischenspeichern, Updates kommen automatisch beim nächsten Öffnen mit Internet
-const CACHE='kleiderschrank-v7';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const CACHE='kleiderschrank-v8';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./fonts/crimson-semibold.woff','./fonts/crimson-italic.woff','./fonts/crimson-semibolditalic.woff'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
