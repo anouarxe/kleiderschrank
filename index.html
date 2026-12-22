@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Anni’s Schrank">
-<meta name="theme-color" content="#f6f2ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f0d0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100e0d" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Annis Kleiderschrank</title>
@@ -22,12 +22,12 @@
    PICTURE: der Look des Tages, groß und flach ausgelegt
    COLOUR and TYPE: Elfenbein, Tinte, Altrosé; Crimson Text für Titel, Systemschrift für alles andere
    LAYOUT: iPhone zuerst, großer Titel, schwebende Glas-Tab-Leiste */
-:root{--serif:"Crimson",Georgia,"Times New Roman",serif;--bg:#f6f2ec;--card:#fffdfa;--fill:rgba(40,30,25,.06);--fill2:rgba(40,30,25,.14);--ink:#1c1917;--ink2:#47403b;--mute:#736a62;--sep:rgba(40,30,25,.12);
- --acc:#a8506a;--acc-ink:#fffaf7;--acc-soft:rgba(168,80,106,.09);--heart:#a8506a;--glass:rgba(250,246,240,.74);--glass-brd:rgba(255,255,255,.75);--danger:#b3261e;--shadow:0 1px 2px rgba(60,40,30,.035);--seg:#fffdfa;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0d0c;--card:#1a1715;--fill:rgba(240,230,220,.07);--fill2:rgba(240,230,220,.16);--ink:#f3ede6;--ink2:#d4cbc2;--mute:#968c83;--sep:rgba(240,230,220,.12);
- --acc:#e0a1b3;--acc-ink:#21100f;--acc-soft:rgba(224,161,179,.12);--heart:#e0a1b3;--glass:rgba(26,23,21,.72);--glass-brd:rgba(255,255,255,.07);--danger:#ff6b60;--shadow:none;--seg:#3a3532;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0f0d0c;--card:#1a1715;--fill:rgba(240,230,220,.07);--fill2:rgba(240,230,220,.16);--ink:#f3ede6;--ink2:#d4cbc2;--mute:#968c83;--sep:rgba(240,230,220,.12);
- --acc:#e0a1b3;--acc-ink:#21100f;--acc-soft:rgba(224,161,179,.12);--heart:#e0a1b3;--glass:rgba(26,23,21,.72);--glass-brd:rgba(255,255,255,.07);--danger:#ff6b60;--shadow:none;--seg:#3a3532;color-scheme:dark}
+:root{--serif:"Crimson",Georgia,"Times New Roman",serif;--bg:#faf7f2;--card:#fffdfa;--tp:58%;--tile:#f0eae1;--tile2:#e8e0d5;--fill:rgba(40,30,25,.06);--fill2:rgba(40,30,25,.14);--ink:#1c1917;--ink2:#47403b;--mute:#736a62;--sep:rgba(40,30,25,.12);
+ --acc:#a8506a;--acc-ink:#fffaf7;--acc-soft:rgba(168,80,106,.09);--heart:#a8506a;--glass:rgba(251,248,243,.88);--glass-brd:rgba(255,255,255,.75);--danger:#b3261e;--shadow:0 1px 2px rgba(60,40,30,.035);--seg:#fffdfa;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100e0d;--card:#1b1816;--tp:22%;--tile:#4a423c;--tile2:#372f2a;--fill:rgba(240,230,220,.07);--fill2:rgba(240,230,220,.16);--ink:#f3ede6;--ink2:#d4cbc2;--mute:#968c83;--sep:rgba(240,230,220,.12);
+ --acc:#e0a1b3;--acc-ink:#21100f;--acc-soft:rgba(224,161,179,.12);--heart:#e0a1b3;--glass:rgba(27,24,22,.86);--glass-brd:rgba(255,255,255,.07);--danger:#ff6b60;--shadow:none;--seg:#3a3532;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#100e0d;--card:#1b1816;--tp:22%;--tile:#4a423c;--tile2:#372f2a;--fill:rgba(240,230,220,.07);--fill2:rgba(240,230,220,.16);--ink:#f3ede6;--ink2:#d4cbc2;--mute:#968c83;--sep:rgba(240,230,220,.12);
+ --acc:#e0a1b3;--acc-ink:#21100f;--acc-soft:rgba(224,161,179,.12);--heart:#e0a1b3;--glass:rgba(27,24,22,.86);--glass-brd:rgba(255,255,255,.07);--danger:#ff6b60;--shadow:none;--seg:#3a3532;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
@@ -290,6 +290,74 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 16px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);color:var(--ink);box-shadow:inset 0 0 0 .5px var(--glass-brd),0 8px 24px rgba(0,0,0,.14);padding:11px 18px;border-radius:999px;font-size:15px;font-weight:500;z-index:80;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.32,.72,0,1);pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .scrim.on~.toast{bottom:auto;top:calc(env(safe-area-inset-top) + 14px)}
+/* ===== Feinschliff: Ton in Ton statt weißer Kästen ===== */
+.it,.oc .th,.lk-img,.wk .th,.board,.planned .th,.prev.plain,.lk-empty{--t:transparent;background:radial-gradient(120% 80% at 50% 18%,rgba(255,255,255,.55),transparent 70%),linear-gradient(var(--t),var(--t)),linear-gradient(175deg,var(--tile),var(--tile2));box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.it,.oc .th,.lk-img,.wk .th,.board,.planned .th,.prev.plain,.lk-empty){background:radial-gradient(120% 80% at 50% 18%,rgba(255,240,225,.07),transparent 70%),linear-gradient(var(--t),var(--t)),linear-gradient(175deg,var(--tile),var(--tile2))}}
+:root[data-theme=dark] :is(.it,.oc .th,.lk-img,.wk .th,.board,.planned .th,.prev.plain,.lk-empty){background:radial-gradient(120% 80% at 50% 18%,rgba(255,240,225,.07),transparent 70%),linear-gradient(var(--t),var(--t)),linear-gradient(175deg,var(--tile),var(--tile2))}
+.it{border-radius:10px}.grid{gap:8px}
+.oc .th{border-radius:10px}.og{gap:24px 12px}
+.board{border-radius:14px}
+/* Titel */
+.lt{font-size:clamp(36px,10.4vw,44px);letter-spacing:-.015em;padding-bottom:20px}
+.lt em{font-weight:500;color:var(--acc)}
+.top .sm{font-family:var(--serif);font-size:20px}
+.icon{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.icon.solid{width:38px;height:38px;background:var(--ink);color:var(--bg);box-shadow:none}
+/* Umschalter und Filter als Textreiter */
+#seg,#oseg{display:flex;gap:26px;background:none;padding:0;border-radius:0;border-bottom:1px solid var(--sep)}
+#seg .tab,#oseg .tab{font-family:var(--serif);font-size:22px;font-weight:600;padding:4px 0 11px;border-radius:0;color:var(--mute);position:relative}
+#seg .tab.on,#oseg .tab.on{background:none;box-shadow:none;color:var(--ink)}
+#seg .tab.on::after,#oseg .tab.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc)}
+.tabsline:has(#seg),.tabsline:has(#oseg){margin-bottom:16px}
+/* Heute */
+.lk-img{margin:0 calc(-1*max(4vw,16px));width:calc(100% + 2*max(4vw,16px));border-radius:0}
+.lk-img img{padding:6% 9%;filter:drop-shadow(0 14px 18px rgba(50,30,20,.13));animation:reveal .8s cubic-bezier(.2,.7,.2,1)}
+@keyframes reveal{from{opacity:0;transform:scale(1.035)}}
+.lk-top{border-top:0;padding:0 2px 14px;margin:0}
+.lk-name{font-size:clamp(34px,9.6vw,42px);margin:22px 2px 8px}
+.lk-cred{margin:0 2px 4px;font-size:15px;line-height:1.45;color:var(--ink2)}
+.hsec{border-top:1px solid var(--sep);margin-top:42px;padding-top:18px}
+.wk .th{border-radius:7px}.num b{font-size:50px}
+/* Kombinieren: ohne Karte, feine Linien */
+#rows{background:none;box-shadow:none;border-radius:0;padding:0;margin:0 calc(-1*max(4vw,16px))}
+.wrow+.wrow{border-top:1px solid var(--sep)}
+.wrow{padding-top:5px}
+.wl{padding:0 max(4vw,16px)}.wl b{font-family:var(--serif);font-size:18px}
+.tool .ic{background:none;box-shadow:inset 0 0 0 1px var(--sep)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wrow{background:linear-gradient(175deg,var(--tile),var(--tile2))}}
+:root[data-theme=dark] .wrow{background:linear-gradient(175deg,var(--tile),var(--tile2))}
+/* Kalender: offen, Looks als kleine Bilder */
+.cal{background:none;box-shadow:none;border-radius:0;padding:0;row-gap:0}
+.cal .wd{border-bottom:1px solid var(--sep);padding-bottom:9px;margin-bottom:6px}
+.day{height:auto;min-height:56px;padding-bottom:7px}
+.day .th{width:32px;height:40px;border-radius:5px;background:linear-gradient(175deg,var(--tile),var(--tile2));box-shadow:none}
+.day .th img{object-fit:contain;padding:2px}
+.panel{background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--sep);padding:22px 2px 0}
+.panel h3{font-size:30px}.planned b{font-family:var(--serif);font-size:23px;line-height:1.1}
+/* Listen und Fenster */
+.list{background:none;border-radius:0;border-top:1px solid var(--sep)}
+.li{padding:10px 2px;border-bottom:1px solid var(--sep);min-height:58px}.li+.li::before{display:none}
+.li>svg,.li.danger>svg{background:none;color:var(--ink2);stroke:currentColor;padding:3px;border-radius:0}
+.li.danger>svg{color:var(--danger)}
+.li>svg.heart[fill="var(--heart)"]{fill:var(--heart);stroke:var(--heart)}
+.inp{background:none;border-radius:0;box-shadow:inset 0 -1px 0 var(--mute);padding-left:2px}
+.inp:focus{outline:0;box-shadow:inset 0 -2px 0 var(--acc)}
+.sheet{border-radius:20px 20px 0 0}.sh-h h2{font-size:36px}
+.pill{letter-spacing:0}.pill.sec{background:none;box-shadow:inset 0 0 0 1px var(--acc)}.pill.line{background:none;box-shadow:inset 0 0 0 1px var(--fill2)}
+.act{background:linear-gradient(to bottom,transparent,var(--bg) 26%)}.act .pill.line{background:var(--bg)}
+.empty svg{background:none;padding:0;width:72px;height:72px;color:var(--acc);stroke-width:1.1}
+.empty h2{font-size:36px;font-style:italic;font-weight:500}
+.ins{border-radius:10px;box-shadow:none}.refbar{background:none;box-shadow:none;border-radius:0;padding:0 0 14px;border-bottom:1px solid var(--sep)}.refbar .rimg{border-radius:7px}
+/* Tab-Leiste */
+.tabs{border-radius:26px;box-shadow:inset 0 0 0 .5px var(--glass-brd),0 8px 28px rgba(60,40,30,.13)}
+.tabs a{color:var(--mute);font-weight:500;min-height:52px;position:relative}
+.tabs a.on{background:none;color:var(--ink);font-weight:600}
+.tabs a svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.tabs a.on svg{transform:translateY(-1px);color:var(--acc)}
+/* Ruhiges Einblenden */
+.view.on :is(.grid .it,.og .oc):nth-child(-n+12){animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+.view.on :is(.grid .it,.og .oc):nth-child(3n+2){animation-delay:.05s}.view.on :is(.grid .it,.og .oc):nth-child(3n){animation-delay:.1s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -570,7 +638,9 @@ const chipRow=(group,list,sel,multi)=>`<div class="chips wrap" data-group="${gro
 const colorRow=(sel)=>`<div class="chips wrap" data-group="color">${COLORS.map(([n,c])=>`<button class="sw ${sel===n?'on':''}" data-act="chip" data-v="${n}" aria-label="${n}" title="${n}" style="background:${c}"></button>`).join('')}</div>`;
 const readGroup=(root,g)=>[...root.querySelectorAll(`[data-group="${g}"] .on`)].map(b=>b.dataset.v);
 const heart=on=>`<svg class="heart" viewBox="0 0 24 24" fill="${on?'var(--heart)':'none'}" stroke="${on?'var(--heart)':'currentColor'}" stroke-width="1.8"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg>`;
-const ocHtml=(o,act)=>{const sub=(o.occ||[]).join(', ')||fmtShort(iso(new Date(o.created)));return `<button class="oc" data-act="${act}" data-id="${o.id}"><div class="th"><img src="${url(o,'thumb')}" alt="" loading="lazy">${o.fav?`<span class="hb">${heart(1)}</span>`:''}${insp(o.inspoId)?`<span class="ib"><img src="${turl(insp(o.inspoId))}" alt=""></span>`:''}</div><div class="nm">${esc(o.name)}</div><div class="sub">${esc(sub)}</div></button>`};
+const ocHtml=(o,act)=>{const sub=(o.occ||[]).join(', ')||fmtShort(iso(new Date(o.created)));return `<button class="oc" data-act="${act}" data-id="${o.id}"><div class="th" ${tint(o)}><img src="${url(o,'thumb')}" alt="" loading="lazy">${o.fav?`<span class="hb">${heart(1)}</span>`:''}${insp(o.inspoId)?`<span class="ib"><img src="${turl(insp(o.inspoId))}" alt=""></span>`:''}</div><div class="nm">${esc(o.name)}</div><div class="sub">${esc(sub)}</div></button>`};
+const PASTEL={'Beige':'#f0dcbc','Braun':'#e3bd9b','Rot':'#f0aaa2','Rosa':'#f7c1d1','Orange':'#f8c49b','Gelb':'#f7e09a','Grün':'#b9d6ac','Blau':'#a5cdf5','Hellblau':'#b5dbf7','Lila':'#cdbcf0'};
+const tint=o=>{const cs=(o.layout||[]).map(l=>S.items.find(i=>i.id===l.itemId)?.color).filter(c=>c&&!['Schwarz','Weiß','Grau','Bunt'].includes(c));const c=cs.find(x=>x!=='Beige')||cs[0];return c?`style="--t:color-mix(in srgb,${PASTEL[c]} var(--tp),transparent)"`:''};
 const colorOf=n=>(COLORS.find(c=>c[0]===n)||[])[1]||'transparent';
 
 /* ---------- Schrank ---------- */
@@ -704,7 +774,7 @@ function renderOutfits(){const list=S.outfits.filter(o=>S.ofilt==='Alle'||(S.ofi
   $('#outfitEmpty').classList.toggle('hide',S.outfits.length>0)}
 function outfitSheet(id){const o=S.outfits.find(q=>q.id===id);const dates=Object.entries(S.plan).filter(([,v])=>v===id).map(([k])=>k).sort();
   openSheet(`<div class="sh-h"><h2>${esc(o.name)}</h2></div>
-  <div class="prev plain"><img src="${url(o,'thumb')}" alt=""></div>
+  <div class="prev plain" ${tint(o)}><img src="${url(o,'thumb')}" alt=""></div>
   ${dates.length?`<p class="note" style="text-align:center">Geplant am ${dates.map(fmtShort).join(', ')}</p>`:''}
   <div class="lab">Im Kalender planen</div><div class="row"><input class="inp" type="date" id="planDate" value="${C.sel}" style="flex:2 1 150px"><button class="pill" data-act="planOutfit" data-id="${id}" style="flex:1 1 90px">Planen</button></div>
   <div class="list" style="margin:22px 0 28px">
@@ -718,20 +788,21 @@ const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const daysAgo=k=>{const[y,m,d]=k.split('-').map(Number);return Math.round((day0()-new Date(y,m-1,d))/864e5)};
 const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const WDL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-function greet(){const d=new Date(),h=d.getHours();return `<span class="ldate">${WDL[d.getDay()]}, ${d.getDate()}. ${MONTHS[d.getMonth()]}</span>${h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend'}, Anni`}
+function greet(){const d=new Date(),h=d.getHours();return `<span class="ldate">${WDL[d.getDay()]}, ${d.getDate()}. ${MONTHS[d.getMonth()]}</span>${h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend'}, <em>Anni</em>`}
 function tempSeason(){const w=WX&&WX.days[iso(new Date())];if(!w)return curSeason();return w.max>=20?'Sommer':w.max>=12?(new Date().getMonth()<6?'Frühling':'Herbst'):'Winter'}
 function suggest(){if(!S.outfits.length)return null;const s=tempSeason();const recent=new Set(Object.values(S.worn).filter(w=>daysAgo(w.date)<7).map(w=>w.outfitId));
   const score=o=>{const its=o.layout.map(l=>S.items.find(i=>i.id===l.itemId)).filter(Boolean);return its.filter(i=>!i.seasons?.length||i.seasons.includes(s)).length/Math.max(1,its.length)*2-(recent.has(o.id)?1:0)+(o.fav?.3:0)};
   const list=[...S.outfits].sort((a,b)=>score(b)-score(a)||b.created-a.created);return list[S.sugg%list.length]}
 function lastWorn(id){let best=null;for(const w of Object.values(S.worn))if((w.items||[]).includes(id)&&(!best||w.date>best))best=w.date;return best}
+const cred=o=>{const n=[...new Set(o.layout.map(l=>S.items.find(i=>i.id===l.itemId)?.name).filter(x=>x&&!o.name.includes(x)))];return n.length?`<p class="lk-cred">Mit ${esc(n.length>1?n.slice(0,-1).join(', ')+' und '+n.at(-1):n[0])}</p>`:''};
 function renderHeute(){if(!$('#hOutfit'))return;const k=iso(new Date()),w=WX&&WX.days[k],o=S.outfits.find(q=>q.id===S.plan[k]),sug=o?null:suggest(),show=o||sug,worn=S.worn[k];
   const wtxt=w?`<span class="w">${WICON[wkind(w.c)]}${w.max}° / ${w.min}° · ${WTXT[wkind(w.c)]}</span>`:'';const hint=w?hintFor(w).replace('Tipp: ',''):'';
   $('#hOutfit').innerHTML=!show?`<div class="lk-top"><span>Look des Tages</span>${wtxt}</div><div class="lk-empty"><h2>Noch kein Look</h2><p>Stelle beim Kombinieren dein erstes Outfit zusammen. Ab dann schlage ich dir hier jeden Morgen eins vor.</p><div class="stack" style="margin-top:20px"><a class="pill" href="#kombinieren" style="text-decoration:none">Zum Kombinieren</a></div></div>`
    :`<article class="look"><div class="lk-top"><span>${o?'Dein Look heute':'Vorschlag für heute'}</span>${wtxt}</div>
-     <button class="lk-img" data-act="openOutfit" data-id="${show.id}" aria-label="${esc(show.name)} öffnen"><img src="${url(show,'thumb')}" alt=""></button>
-     <h2 class="lk-name">${esc(show.name)}</h2>${hint?`<p class="lk-hint">${esc(hint[0].toUpperCase()+hint.slice(1))}</p>`:''}
+     <button class="lk-img" ${tint(show)} data-act="openOutfit" data-id="${show.id}" aria-label="${esc(show.name)} öffnen"><img src="${url(show,'thumb')}" alt=""></button>
+     <h2 class="lk-name">${esc(show.name)}</h2>${cred(show)}${hint?`<p class="lk-hint">${esc(hint[0].toUpperCase()+hint.slice(1))}</p>`:''}
      <div class="lk-act">${o?(worn?`<span class="lk-done">${IC.check}Heute getragen</span><button class="tlink" data-act="unwear">Rückgängig</button>`:`<button class="pill" data-act="wear">Heute getragen</button><button class="tlink" data-act="changeToday">Ändern</button>`):`<button class="pill" data-act="takeSugg" data-id="${show.id}">Diesen Look tragen</button>${S.outfits.length>1?'<button class="tlink" data-act="nextSugg">Anderer Look</button>':''}`}</div></article>`;
-  $('#hWeek').innerHTML=[...Array(7)].map((_,i)=>{const d=addDays(day0(),i),kk=iso(d),oo=S.outfits.find(q=>q.id===S.plan[kk]);return `<button class="wk ${i===0?'today':''}" data-act="goDay" data-k="${kk}" aria-label="${fmtLong(kk)}">${i===0?'Heute':WD[(d.getDay()+6)%7]}<b>${d.getDate()}</b><span class="th">${oo?`<img src="${url(oo,'thumb')}" alt="">`:IC.plus}</span></button>`}).join('');
+  $('#hWeek').innerHTML=[...Array(7)].map((_,i)=>{const d=addDays(day0(),i),kk=iso(d),oo=S.outfits.find(q=>q.id===S.plan[kk]);return `<button class="wk ${i===0?'today':''}" data-act="goDay" data-k="${kk}" aria-label="${fmtLong(kk)}">${i===0?'Heute':WD[(d.getDay()+6)%7]}<b>${d.getDate()}</b><span class="th" ${oo?tint(oo):''}>${oo?`<img src="${url(oo,'thumb')}" alt="">`:IC.plus}</span></button>`}).join('');
   renderNote();renderTodos();
   const red=S.items.map(i=>({i,l:lastWorn(i.id)})).filter(x=>x.l?daysAgo(x.l)>=60:daysAgo(iso(new Date(x.i.created)))>=21).sort((a,b)=>(a.l||'')<(b.l||'')?-1:1).slice(0,10);
   $('#hRedis').innerHTML=red.length?`<div class="hsec"><h3>Wiederentdecken</h3><span class="note">lange nicht getragen</span></div><div class="strip">${red.map(x=>`<button class="it" data-act="rediscover" data-id="${x.i.id}" aria-label="${esc(x.i.name||x.i.cat)} neu kombinieren"><img src="${turl(x.i)}" alt=""></button>`).join('')}</div>`:'';
@@ -816,7 +887,7 @@ function renderCal(){$('#monthTitle').textContent=`${MONTHS[C.m]} ${C.y}`;const 
     h+=`<button class="day ${d.getMonth()!==C.m?'out':''} ${k===today?'today':''} ${k===C.sel?'sel':''}" data-act="pickDay" data-k="${k}"><span class="n">${d.getDate()}</span>${o?`<span class="th"><img src="${url(o,'thumb')}" alt=""></span>`:w?`<span class="w">${WICON[wkind(w.c)]}${w.max}°</span>`:''}</button>`}
   $('#cal').innerHTML=h;const k=C.sel;const w=WX&&WX.days[k];const o=S.outfits.find(q=>q.id===S.plan[k]);
   $('#dayPanel').innerHTML=`<h3>${fmtLong(k)}</h3>${S.worn[k]?`<p class="wornok">${IC.check}Getragen</p>`:''}${w?`<div class="wx">${WICON[wkind(w.c)]}<div><strong>${w.max}° / ${w.min}°</strong> · ${WTXT[wkind(w.c)]}, Regen ${w.p??0} %<br>${hintFor(w)}</div></div>`:`<p class="note" style="margin:6px 0 16px">${WX?'Für diesen Tag gibt es noch keine Vorhersage.':'Das Wetter erscheint, sobald die App online ist.'}</p>`}
-  ${o?`<div class="planned"><div class="th"><img src="${url(o,'thumb')}" alt=""></div><div><b>${esc(o.name)}</b><button class="textbtn" data-act="choosePlan">Ändern</button> <button class="textbtn danger" data-act="unplan">Entfernen</button></div></div>${k<=today?`<button class="pill ${S.worn[k]?'line':''}" style="width:100%;margin-top:14px" data-act="${S.worn[k]?'unwear':'wear'}" data-k="${k}">${S.worn[k]?'Doch nicht getragen':'Als getragen markieren'}</button>`:''}`
+  ${o?`<div class="planned"><div class="th" ${tint(o)}><img src="${url(o,'thumb')}" alt=""></div><div><b>${esc(o.name)}</b><button class="textbtn" data-act="choosePlan">Ändern</button> <button class="textbtn danger" data-act="unplan">Entfernen</button></div></div>${k<=today?`<button class="pill ${S.worn[k]?'line':''}" style="width:100%;margin-top:14px" data-act="${S.worn[k]?'unwear':'wear'}" data-k="${k}">${S.worn[k]?'Doch nicht getragen':'Als getragen markieren'}</button>`:''}`
    :`<button class="pill" style="width:100%" data-act="choosePlan">Outfit für diesen Tag planen</button>`}`}
 function choosePlanSheet(){if(!S.outfits.length){toast('Speichere zuerst ein Outfit');return}
   openSheet(`<div class="sh-h"><h2>Outfit wählen</h2><span>${fmtShort(C.sel)}</span></div><div class="og" style="padding-bottom:28px">${[...S.outfits].sort((a,b)=>(b.fav-a.fav)||(b.created-a.created)).map(o=>ocHtml(o,'setPlan')).join('')}</div>`)}
@@ -861,6 +932,7 @@ function route(){const t=cur();if(prevTab)scr[prevTab]=scrollY;prevTab=t;documen
   $({heute:'#v-heute',schrank:'#v-schrank',kombinieren:'#v-kombi',outfits:'#v-outfits',kalender:'#v-kalender'}[t]).classList.add('on');
   document.querySelectorAll('.tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.tab===t);if(a.dataset.tab===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('#title').textContent=TABS[t];$('#ltitle').textContent=TABS[t];const ab=$('#addBtn');ab.dataset.act=t==='outfits'?'addInspo':'add';ab.setAttribute('aria-label',t==='outfits'?'Inspiration hinzufügen':'Teil hinzufügen');ab.classList.toggle('hide',!(t==='schrank'||(t==='outfits'&&S.omode==='inspo')));
   if(t==='heute')$('#ltitle').innerHTML=greet();
+  if(t==='schrank'&&S.items.length)$('#ltitle').innerHTML=`<span class="ldate">${S.items.length} ${S.items.length===1?'Teil':'Teile'} · ${S.outfits.length} ${S.outfits.length===1?'Outfit':'Outfits'}</span>Annis <em>Kleiderschrank</em>`;
   renderAll();
   if(t==='kalender'||t==='heute')loadWeather();window.scrollTo(0,t==='kombinieren'?0:scr[t]||0)}
 const VIEW={heute:()=>renderHeute(),schrank:()=>renderSchrank(),kombinieren:()=>{renderRef();renderPicker();setMode(S.mode)},outfits:()=>{renderOutfits();setOMode(S.omode)},kalender:()=>renderCal()};
